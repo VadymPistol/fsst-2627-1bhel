@@ -3,18 +3,25 @@ import pygame
 pygame.init() 
 
 # 1. Fenster
-resolution = (1024, 768)
+resolution = (1024, 768) #<-- tupl von 2 Zahlen
 screen = pygame.display.set_mode(resolution)
 
-# Player
-player = pygame.Rect(20, 20, 100, 100)
+# Spieler anlegen
+player = pygame.Rect(0, 0, 100, 100)
 
 # 2. Game loop
-while True:
+running = True
+while running:
 
     # 3. Event Handler
-    events = pygame.event.get()
-    for event in events:
-        if event.type == 256:
-            exit()
-    # 4. Frame zeichnen (rendern)
+    events = pygame.event.get() #<-- Liste mit events
+    for event in events: #<-- for-each Schleife
+        if event.type == pygame.QUIT:
+            running = False
+
+    # Rendering
+    screen.fill((0, 0, 0))
+    pygame.draw.rect(screen, (255, 150, 0), player)
+    pygame.display.flip()
+
+pygame.quit()
